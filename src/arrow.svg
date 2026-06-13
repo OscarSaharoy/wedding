@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="6.0901489mm"
+   height="7.9938364mm"
+   viewBox="0 0 6.0901489 7.9938366"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="arrow.svg"
+   inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="15.652794"
+     inkscape:cx="4.4081586"
+     inkscape:cy="17.057657"
+     inkscape:window-width="1728"
+     inkscape:window-height="1051"
+     inkscape:window-x="0"
+     inkscape:window-y="38"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-99.483331,-150.82957)">
+    <path
+       style="fill:#000000;stroke:none;stroke-width:5.70204;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:1000;stroke-dasharray:none;paint-order:markers stroke fill"
+       d="m 102.52841,158.82341 -3.045079,-5.43165 3.045079,1.27308 3.04507,-1.27308 z"
+       id="path17"
+       sodipodi:nodetypes="ccccc" />
+    <circle
+       style="fill:#000000;stroke-width:4.718;stroke-linecap:square;stroke-linejoin:round;stroke-miterlimit:1000;paint-order:markers stroke fill"
+       id="path1"
+       cx="102.5284"
+       cy="152.00201"
+       r="1.1724404" />
+  </g>
+</svg>

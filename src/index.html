@@ -1,0 +1,195 @@
+<!DOCTYPE HTML>
+<html>
+
+<head>
+    <title> vicky & oscar's </title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Libre Baskerville", serif;
+}
+
+:root {
+    --fg: #203722;
+    --bg: #f3ffe6;
+}
+
+body {
+    font-weight: 400;
+    font-style: normal;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.7;
+    font-size: 0.85rem;
+}
+
+input {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--fg);
+    padding: 0.25rem 1rem;
+    border-radius: 0.2rem;
+    text-align: center;
+    width: 100%;
+    max-width: 18rem;
+}
+
+@keyframes fadeup {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+main {
+    animation-name: fadeup;
+    animation-duration: 2s;
+}
+
+a {
+    color: var(--fg);
+}
+
+details {
+    width: 100%;
+    max-width: 20rem;
+}
+
+summary {
+    font-size: 1.2rem;
+    cursor: pointer;
+    width: 100%;
+    display: grid;
+    place-items: center;
+}
+
+summary > .inner {
+    display: grid;
+    grid-template-columns: 1fr max-content 1fr;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    width: 100%;
+    max-width: 12.5rem;
+}
+
+details img {
+    transition: transform 0.22s;
+}
+details[open] img {
+    transform: rotate(180deg);
+}
+
+details > .inner {
+    margin: 1rem 0;
+    display: grid;
+    gap: .5rem;
+    place-items: center;
+}
+
+details summary { list-style-type: none; } /* Firefox */
+details summary::-webkit-details-marker { display: none; } /* Chrome */
+details summary::marker { display: none; }
+
+div.schedule {
+    display: grid;
+    grid-template-columns: max-content auto;
+    text-align: left;
+    gap: 1rem;
+    align-items: start;
+    line-height: 1.2;
+    width: 100%;
+}
+
+div.schedule p:nth-child(2n-1) {
+    font-size: 1.1rem;
+}
+
+div.schedule p:nth-child(2n) {
+    margin-top: 0.2rem;
+}
+
+section.menu {
+    text-align: left;
+    display: grid;
+    gap: 1rem;
+}
+section.menu .title {
+    font-size: 1.32rem;
+    margin-top: 0.5rem;
+}
+
+</style>
+</head>
+
+<body>
+    <main style="min-height: 100vh; display: grid; place-items: center; padding: 2rem;">
+        <form id="password-form" style="display: grid; justify-items: center; gap: .5rem; justify-self: stretch;">
+            <input type="text" id="password" name="password" placeholder="Please enter the password" />
+            <input type="submit" value="Enter" id="enter" style="width: 5rem; background: var(--fg); color: var(--bg);" />
+        </form>
+    </main>
+</body>
+
+<script type="module">
+
+import { bodyContent, ciphertexts } from "./data.js";
+import { deriveKey, decrypt, ivs } from "./crypto.js";
+
+const input = document.querySelector("#password");
+
+function afterEnter() {
+    if( location.pathname.includes("party") )
+        [...document.querySelectorAll(".dinner-only")].forEach( e => e.remove() );
+    else
+        [...document.querySelectorAll(".evening-only")].forEach( e => e.remove() );
+}
+
+async function enter(password) {
+    const key = await deriveKey(password);
+    
+    for( const ciphertext of ciphertexts ) {
+        for( const iv of ivs ) {
+            try {
+                const plaintext = await decrypt(ciphertext, key, iv);
+                document.body.innerHTML = bodyContent || plaintext;
+                afterEnter();
+                return localStorage.setItem("password", password);
+            } catch {}
+        }
+    }
+    input.placeholder = "Please try again";
+    input.value = "";
+}
+
+async function onsubmit(e) {
+    try {
+        e.preventDefault();
+        const formData = new FormData(e.target);
+        const password = formData.get("password").toLowerCase().replace(/ /g,'');
+
+        await enter(password);
+    } catch(e) {
+        alert(e);
+    }
+}
+
+document.getElementById("password-form").onsubmit = onsubmit;
+
+const password = localStorage.getItem("password");
+if( password ) enter(password);
+
+</script>
+
+</html>
